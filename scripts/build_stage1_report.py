@@ -96,7 +96,7 @@ def table(doc, rows):
     paragraph.add_run().font.size = Pt(2)
 
 
-def main():
+def main(source=SOURCE, output=OUTPUT, subject="Этап 1 исследования"):
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
@@ -123,7 +123,7 @@ def main():
     doc.styles["Heading 1"].paragraph_format.space_before = Pt(9)
     doc.styles["Heading 1"].paragraph_format.keep_with_next = True
 
-    lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    lines = source.read_text(encoding="utf-8").splitlines()
     index = 0
     while index < len(lines):
         line = lines[index]
@@ -149,10 +149,10 @@ def main():
     page.set(qn("w:instr"), "PAGE")
     footer._p.append(page)
     doc.core_properties.title = "Контроль вызовов API у ИИ агентов"
-    doc.core_properties.subject = "Этап 1 исследования"
+    doc.core_properties.subject = subject
     doc.core_properties.author = "Команда Innopolis University"
-    doc.save(OUTPUT)
-    print(OUTPUT)
+    doc.save(output)
+    print(output)
 
 
 if __name__ == "__main__":

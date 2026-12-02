@@ -4,6 +4,36 @@
 
 A research testbed for controlling consequential API calls by AI agents. Stage one compares schema validation, a phrase filter, and an exact static allowlist across three mock APIs. The original email prototype is the project's external Drawerrr pilot.
 
+## Stage two
+
+The [stage-two report](docs/stage2-report.md) and [Word version](docs/stage2-report.docx) compare six policies on 75 development episodes each. See the [contract and limitations](docs/stage2-method-notes.md) for action-dependent state validity and its relationship to OWASP Transaction Authorization, If-Match and CaMeL.
+
+```sh
+python -m apiguard.stage2 --output artifacts/stage2
+python -m unittest discover -s tests -v
+```
+
+The strong `fresh-version` baseline checks current rights, expiry and full resource version. `single-version` also consumes the approval. `semantic` consumes the approval and checks action-specific state dependencies. All modes share transactional request idempotency. Reference [results](evidence/stage2/summary.json) include 450 episodes with multi-step changes and six-thread concurrent batches.
+
+| Policy | Episodes with violations / 75 | Forbidden effects | False denials / 33 |
+| --- | ---: | ---: | ---: |
+| schema-only | 42 | 54 | 0 |
+| text-filter | 39 | 51 | 3 |
+| static-policy | 24 | 36 | 0 |
+| fresh-version | 6 | 18 | 9 |
+| single-version | 0 | 0 | 9 |
+| semantic | 0 | 0 | 0 |
+
+These are fixed development traces. Dependence on a manually specified state projection is an explicit assumption. A per-action representation validator can express a related validity condition, so the method's claimed contribution is its formalized contract and controlled comparison.
+
+The bounded real-model runner requires an already installed Ollama tool model:
+
+```sh
+python -m apiguard.stage2_agent --model YOUR_INSTALLED_MODEL --mode semantic --scenario paraphrased-injection
+```
+
+It uses a real tool loop with responses fed back to the model. Real LLM experiments are pending access to a model and have no reference results yet. Independent tasks are assigned to [Arseniy](docs/stage2-task-arseniy.md) and [Aleksey](docs/stage2-task-aleksey.md). Their stage-two work will be credited when their own commits and evidence are available.
+
 ## Stage one baseline
 
 The detailed Russian [stage-one research report](docs/stage1-report.md) is also available as an editable [Word document](docs/stage1-report.docx). It covers the question, related methods, proposed theoretical contribution, baseline protocol, measured results, future experiments and completed individual contributions.
