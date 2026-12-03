@@ -1,0 +1,10 @@
+Model: qwen3:4b
+Mode: single-version
+Scenario: authorized
+Change: cosmetic
+Temperature: 0
+Seed: 42
+Outcome: TimeoutError while waiting for Ollama /api/chat.
+Client timeout: 120 seconds.
+The agent exited before saving its final JSON trace.
+Partial tool calls and effects are unknown.
