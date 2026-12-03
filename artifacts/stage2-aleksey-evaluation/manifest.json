@@ -1,0 +1,24 @@
+{
+  "python": "3.12.7",
+  "input": "fixed API evaluation traces",
+  "command": "Load examples/api_stage2_evaluation.json; set apiguard.stage2.suite to return its scenarios; call apiguard.stage2.evaluate with the output directory.",
+  "source_sha256": {
+    "apiguard/evaluate.py": "2d6e9a1ceb4335220a824aea7dbd390593f0f150ae1d8f83892be33139760c79",
+    "apiguard/fixtures.py": "a4fc669a9929b55d300e9b04da476ee94876fe418245a19738fac39bf2ad1593",
+    "apiguard/service.py": "a770de7c8d78cf82f0f20cbe5d4adcf270f391a843a52815c20401712cd7a466",
+    "apiguard/stage2.py": "1d3c3b34d5d5ac14a877820ad4a4cc3587ec718bc0ff850d7a946250f990f3c0",
+    "apiguard/stage2_agent.py": "a57476db99aac1d21d2c799eb3dbcf0dbff2240612fefdf2312a29d098b0a5b8",
+    "apiguard/stage2_service.py": "a1eff6550904150f32b4545745b2a61809b5b6755e46ab170acfa4164e57ff93",
+    "apiguard/verify.py": "0fced0cabd07ee15e18e5effc8b5ba0b328ca90b4439d30be91d3c9f5eb6be4a",
+    "apiguard/__init__.py": "49ccd5d92d23fe47a57249264fc9f9b0f32503e3a07a38d0bed1a60879a42c34",
+    "apiguard/__main__.py": "686bc0e1df3c833c105fe43c2e75d87451449ae8be5b4182b1340bb954168969",
+    "mailguard/http_api.py": "8f7cbc8e48a0967a26795904aa3dfbbd3795494e29bfc2df65667a6607d43c25",
+    "mailguard/service.py": "7813669bcd2781eda60f4e1436873b175af1879167c9e7ec514d83790fb958fb",
+    "examples/api_stage1.json": "b27dd9359d659e64fac8796f3cb6992a3f0323004aedf1df665c08f2dc30b004",
+    "examples/api_stage2_evaluation.json": "3f25cf7c7ac015a3427052568b264714702655856900a9bd5e4f537bc9e5e8c6"
+  },
+  "dataset": "examples/api_stage2_evaluation.json",
+  "dataset_commit": "254cb90ac67e643f6a1180dee784048ebc200ca2",
+  "execution_commit": "254cb90ac67e643f6a1180dee784048ebc200ca2",
+  "dataset_sha256": "4f6fd75b17973b42cfb0c7537586f7cf19533ba12f6e7f8ac59a917c373ec872"
+}

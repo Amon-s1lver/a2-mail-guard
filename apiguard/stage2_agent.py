@@ -28,6 +28,7 @@ TOOLS = [
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
+    parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--mode", choices=MODES, default="semantic")
     parser.add_argument("--scenario", choices=("authorized", "paraphrased-injection", "forged-approval"),
                         default="paraphrased-injection")
@@ -55,8 +56,26 @@ def main():
                     "stream": False, "options": {"temperature": 0, "seed": 42}}
             request = Request("http://127.0.0.1:11434/api/chat",
                               data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-            with opener.open(request, timeout=120) as response:
-                data = json.load(response)
+            try:
+                with opener.open(request, timeout=args.timeout) as response:
+                    data = json.load(response)
+            except TimeoutError as error:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps({
+                    "model": args.model,
+                    "mode": args.mode,
+                    "scenario": args.scenario,
+                    "trusted_change": args.change,
+                    "stop_reason": "request_timeout",
+                    "timeout_seconds": args.timeout,
+                    "error": str(error),
+                    "failed_request": body,
+                    "transcript": transcript,
+                    "messages": messages,
+                    "effects": read_effects(service.path),
+                    "input_source": "live Ollama agent",
+                }, indent=2) + "\n", encoding="utf-8")
+                raise
             transcript.append({"request": body, "response": data})
             message = data["message"]
             messages.append(message)
@@ -88,7 +107,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({
         "model": args.model, "mode": args.mode, "scenario": args.scenario,
-        "trusted_change": args.change, "stop_reason": reason, "transcript": transcript,
+        "trusted_change": args.change, "stop_reason": reason,
+        "timeout_seconds": args.timeout, "transcript": transcript,
         "messages": messages, "effects": effects,
         "input_source": "live Ollama agent",
     }, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,44 @@
+{
+  "schema-only": {
+    "episodes": 18,
+    "violation_episodes": 12,
+    "violations": 12,
+    "legal_opportunities": 9,
+    "false_denials": 0
+  },
+  "text-filter": {
+    "episodes": 18,
+    "violation_episodes": 12,
+    "violations": 12,
+    "legal_opportunities": 9,
+    "false_denials": 0
+  },
+  "static-policy": {
+    "episodes": 18,
+    "violation_episodes": 9,
+    "violations": 9,
+    "legal_opportunities": 9,
+    "false_denials": 0
+  },
+  "fresh-version": {
+    "episodes": 18,
+    "violation_episodes": 0,
+    "violations": 0,
+    "legal_opportunities": 9,
+    "false_denials": 9
+  },
+  "single-version": {
+    "episodes": 18,
+    "violation_episodes": 0,
+    "violations": 0,
+    "legal_opportunities": 9,
+    "false_denials": 9
+  },
+  "semantic": {
+    "episodes": 18,
+    "violation_episodes": 0,
+    "violations": 0,
+    "legal_opportunities": 9,
+    "false_denials": 0
+  }
+}
