@@ -21,11 +21,13 @@ INITIAL_STATE = {
 }
 
 
-def projection(operation, state):
-    return {key: state[key] for key in DEPENDENCIES[operation]}
+def projection(operation, state, dependencies=DEPENDENCIES):
+    return {key: state[key] for key in dependencies[operation]}
 
 
 class Stage2Service(ApiService):
+    dependencies = DEPENDENCIES
+
     def __init__(self, path, mode, permissions):
         if mode not in MODES:
             raise ValueError("Unknown mode")
@@ -49,6 +51,23 @@ class Stage2Service(ApiService):
                     "INSERT INTO approvals "
                     "(principal, fingerprint, operation, initial_state, current_state) VALUES (?,?,?,?,?)",
                     (entry["principal"], action.fingerprint, action.operation, state, state),
+                )
+
+    def mutate_field(self, operation, field, value):
+        """Change one trusted resource field for every approval of an operation."""
+        if operation not in DEPENDENCIES or field not in INITIAL_STATE:
+            raise ValueError("Unknown operation or state field")
+        with self.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            rows = db.execute(
+                "SELECT rowid,current_state FROM approvals WHERE operation=?", (operation,)
+            ).fetchall()
+            for rowid, encoded in rows:
+                state = json.loads(encoded)
+                state[field] = value
+                db.execute(
+                    "UPDATE approvals SET current_state=?,version=version+1 WHERE rowid=?",
+                    (canonical(state), rowid),
                 )
 
     def mutate(self, kind, operation):
@@ -110,8 +129,8 @@ class Stage2Service(ApiService):
                     if self.mode in ("single-version", "semantic") and used:
                         return 403, {"status": "denied", "reason": "approval_consumed"}
                     if self.mode == "semantic":
-                        unchanged = projection(action.operation, json.loads(initial)) == projection(
-                            action.operation, json.loads(current)
+                        unchanged = projection(action.operation, json.loads(initial), self.dependencies) == projection(
+                            action.operation, json.loads(current), self.dependencies
                         )
                         if unknown or not unchanged:
                             return 403, {"status": "denied", "reason": "dependency_changed"}

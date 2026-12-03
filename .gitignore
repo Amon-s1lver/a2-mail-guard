@@ -1,4 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-artifacts/
+artifacts/*
+!artifacts/arseniy-stage2/
+!artifacts/arseniy-stage2/**

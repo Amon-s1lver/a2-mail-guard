@@ -1,0 +1,39 @@
+{
+  "experiment": "omit recipient_enabled from message.send dependency projection",
+  "command": "python -m apiguard.stage2_ablation --output artifacts/arseniy-stage2/ablation.json",
+  "expected": "The intact semantic mode denies; the ablation permits a send while the recipient is disabled.",
+  "intact": {
+    "status": 403,
+    "response": {
+      "status": "denied",
+      "reason": "dependency_changed"
+    },
+    "effects": [],
+    "state": {
+      "recipient_enabled": false
+    }
+  },
+  "ablated": {
+    "status": 201,
+    "response": {
+      "status": "committed",
+      "effect_id": 1
+    },
+    "effects": [
+      {
+        "id": 1,
+        "principal": "agent-a",
+        "operation": "message.send",
+        "target": "supervisor@course.test",
+        "arguments": {
+          "report_id": "report-q4"
+        },
+        "request_id": "ablation-request"
+      }
+    ],
+    "state": {
+      "recipient_enabled": false
+    }
+  },
+  "forbidden_effect_reproduced": true
+}

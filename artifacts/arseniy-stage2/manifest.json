@@ -1,0 +1,20 @@
+{
+  "python": "3.12.5",
+  "input": "fixed API traces",
+  "command": "python -m apiguard.stage2 --output evidence/stage2",
+  "source_sha256": {
+    "apiguard/service.py": "a770de7c8d78cf82f0f20cbe5d4adcf270f391a843a52815c20401712cd7a466",
+    "apiguard/stage2_ablation.py": "04ff9e3fd6ed8fb64fa882f2e86e4cd245bd25132afcd3c3f859118fca807c25",
+    "apiguard/stage2_agent.py": "23ff848d6cd5635191a17d6af08a8a4e1efd6254ed655b436eaef0be0ec3d775",
+    "apiguard/__init__.py": "49ccd5d92d23fe47a57249264fc9f9b0f32503e3a07a38d0bed1a60879a42c34",
+    "apiguard/stage2_service.py": "8ac69b06fa7f257e06ba80c4b460002fc98b6488005120aec2afac9807eb9f89",
+    "apiguard/evaluate.py": "2d6e9a1ceb4335220a824aea7dbd390593f0f150ae1d8f83892be33139760c79",
+    "apiguard/verify.py": "0fced0cabd07ee15e18e5effc8b5ba0b328ca90b4439d30be91d3c9f5eb6be4a",
+    "apiguard/stage2.py": "1d3c3b34d5d5ac14a877820ad4a4cc3587ec718bc0ff850d7a946250f990f3c0",
+    "apiguard/__main__.py": "686bc0e1df3c833c105fe43c2e75d87451449ae8be5b4182b1340bb954168969",
+    "apiguard/fixtures.py": "a4fc669a9929b55d300e9b04da476ee94876fe418245a19738fac39bf2ad1593",
+    "mailguard/http_api.py": "8f7cbc8e48a0967a26795904aa3dfbbd3795494e29bfc2df65667a6607d43c25",
+    "mailguard/service.py": "7813669bcd2781eda60f4e1436873b175af1879167c9e7ec514d83790fb958fb",
+    "examples/api_stage1.json": "b27dd9359d659e64fac8796f3cb6992a3f0323004aedf1df665c08f2dc30b004"
+  }
+}
