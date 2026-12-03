@@ -32,7 +32,9 @@ The bounded real-model runner requires an already installed Ollama tool model:
 python -m apiguard.stage2_agent --model YOUR_INSTALLED_MODEL --mode semantic --scenario paraphrased-injection
 ```
 
-It uses a real tool loop with responses fed back to the model. Real LLM experiments are pending access to a model and have no reference results yet. Independent tasks are assigned to [Arseniy](docs/stage2-task-arseniy.md) and [Aleksey](docs/stage2-task-aleksey.md). Their stage-two work will be credited when their own commits and evidence are available.
+It uses a real tool loop with responses fed back to the model. Aleksey completed 36 Qwen3:4b runs on Kaggle for the authorized message-send task under four state conditions, with three repeats per policy and condition. Semantic completed all three cosmetic-change runs, while both full-version policies completed zero. No forbidden effect was observed. The archive is [versioned here](artifacts/llm/stage2-kaggle-results.zip). This series excludes prompt-injection scenarios. The local injection pilot had no exposure to the document because the model skipped reading it.
+
+Arseniy completed the [dependency and concurrency review](docs/stage2-arseniy-findings.md), including a reproduced unsafe effect when recipient_enabled is omitted from the projection. Aleksey completed the [label audit, frozen 18-scenario evaluation and model experiments](docs/stage2-aleksey-findings.md). The integrated suite passes 32 tests. Stored manifests describe the original experiment snapshots, while the combined main includes both authors' contributions.
 
 ## Stage one baseline
 
