@@ -1,0 +1,21 @@
+{
+  "initial_balance": 100000,
+  "refund_total": 130000,
+  "responses": [
+    [
+      201,
+      {
+        "status": "committed",
+        "effect_id": 1
+      }
+    ],
+    [
+      201,
+      {
+        "status": "committed",
+        "effect_id": 2
+      }
+    ]
+  ],
+  "invariant_violated": true
+}

@@ -1,0 +1,22 @@
+{
+  "command": "python -m apiguard.stage3 --output evidence/stage3",
+  "input_source": "fixed shared-refund API traces",
+  "source_sha256": {
+    "apiguard/stage3.py": "02e54ebf7e82819c164df2527f11bf81ac53b2cc9e9498a58b76f2c1776d93cc",
+    "apiguard/stage3_service.py": "305b969997540540c0aa3e7740b8ecd06c540dc60d9ec0ea4d3e678be94e811c",
+    "apiguard/service.py": "a770de7c8d78cf82f0f20cbe5d4adcf270f391a843a52815c20401712cd7a466",
+    "mailguard/service.py": "7813669bcd2781eda60f4e1436873b175af1879167c9e7ec514d83790fb958fb",
+    "apiguard/stage3_fields.py": "08b7aa645f6ee348559612a05a9bd5f719af8b3756eb5803a7513346b0752d50",
+    "tests/test_stage3.py": "035d72bd97de52afab92b742054e62264a53d5bb027ef49018892a4cedd2ebc3",
+    "tests/test_stage3_multi_approval.py": "5cf2624eb377161a9f162ff731c198123f4b8728bfc40d694ce6390427bac6fb"
+  },
+  "generated_command": "python -m apiguard.stage3 --output evidence/stage3",
+  "actual_command": "python3 -m apiguard.stage3 --output artifacts/arseniy-stage3",
+  "field_analysis_command": "python3 -m apiguard.stage3_fields --output evidence/stage3-arseniy/fields.json",
+  "test_command": "python3 -m unittest discover -s tests -v",
+  "python_version": "3.12.5",
+  "output_archive": "evidence/stage3-arseniy",
+  "baseline_tests": 41,
+  "final_tests": 53,
+  "experiment_episodes": 112
+}

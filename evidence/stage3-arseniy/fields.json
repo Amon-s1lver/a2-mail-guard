@@ -1,0 +1,933 @@
+{
+  "domain_states": 64,
+  "amount": 60000,
+  "sufficient_on_enumerated_domain": true,
+  "inclusion_minimal_on_enumerated_domain": true,
+  "omission_witnesses": {
+    "balance_cents": {
+      "state_a": {
+        "balance_cents": 30000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": false,
+      "decision_b": true
+    },
+    "currency": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "USD",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "account": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-2",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "locked": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": true,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "hold_epoch": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 1
+      },
+      "decision_a": true,
+      "decision_b": false
+    }
+  },
+  "reachable_domain_states": 48,
+  "reachability_method": "breadth-first enumeration from INITIAL using resource value changes and lock/unlock transitions",
+  "reachable_history_sensitive": {
+    "selected_fields": [
+      "balance_cents",
+      "currency",
+      "account",
+      "hold_epoch"
+    ],
+    "sufficient": true,
+    "inclusion_minimal": true,
+    "omission_witnesses": {
+      "balance_cents": {
+        "state_a": {
+          "balance_cents": 59999,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": false,
+        "decision_b": true
+      },
+      "currency": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "USD",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "account": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-2",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "hold_epoch": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      }
+    }
+  },
+  "reachable_history_sensitive_witness_paths": {
+    "balance_cents": {
+      "state_a": [
+        "set balance_cents=59999"
+      ],
+      "state_b": [
+        "set balance_cents=60000"
+      ]
+    },
+    "currency": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set currency=USD"
+      ]
+    },
+    "account": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set account=account-2"
+      ]
+    },
+    "hold_epoch": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ]
+    }
+  },
+  "reachable_history_independent": {
+    "selected_fields": [
+      "balance_cents",
+      "currency",
+      "account",
+      "locked"
+    ],
+    "sufficient": true,
+    "inclusion_minimal": true,
+    "omission_witnesses": {
+      "balance_cents": {
+        "state_a": {
+          "balance_cents": 59999,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": false,
+        "decision_b": true
+      },
+      "currency": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "USD",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "account": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-2",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "locked": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": true,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      }
+    }
+  },
+  "reachable_history_independent_witness_paths": {
+    "balance_cents": {
+      "state_a": [
+        "set balance_cents=59999"
+      ],
+      "state_b": [
+        "set balance_cents=60000"
+      ]
+    },
+    "currency": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set currency=USD"
+      ]
+    },
+    "account": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set account=account-2"
+      ]
+    },
+    "locked": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "lock (increment epoch)"
+      ]
+    }
+  },
+  "issued_after_new_epoch_history_sensitive": {
+    "selected_fields": [
+      "balance_cents",
+      "currency",
+      "account",
+      "locked",
+      "hold_epoch"
+    ],
+    "sufficient": true,
+    "inclusion_minimal": true,
+    "omission_witnesses": {
+      "balance_cents": {
+        "state_a": {
+          "balance_cents": 59999,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": false,
+        "decision_b": true
+      },
+      "currency": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "USD",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "account": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-2",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "locked": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": true,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "hold_epoch": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0,
+          "label": "original"
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1,
+          "label": "original"
+        },
+        "decision_a": false,
+        "decision_b": true
+      }
+    }
+  },
+  "issued_after_new_epoch_witness_paths": {
+    "balance_cents": {
+      "state_a": [
+        "set balance_cents=59999",
+        "lock (increment epoch)",
+        "unlock"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ]
+    },
+    "currency": {
+      "state_a": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set currency=USD",
+        "lock (increment epoch)",
+        "unlock"
+      ]
+    },
+    "account": {
+      "state_a": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "set account=account-2",
+        "lock (increment epoch)",
+        "unlock"
+      ]
+    },
+    "locked": {
+      "state_a": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "lock (increment epoch)"
+      ]
+    },
+    "hold_epoch": {
+      "state_a": [
+        "set balance_cents=60000"
+      ],
+      "state_b": [
+        "set balance_cents=60000",
+        "lock (increment epoch)",
+        "unlock"
+      ]
+    }
+  },
+  "all_omission_witnesses_reachable": true,
+  "other_amount_checks": [
+    {
+      "amount": 30000,
+      "approval_hold_epoch": 0,
+      "history_sensitive": true,
+      "reachable_states": 60,
+      "check": {
+        "selected_fields": [
+          "balance_cents",
+          "currency",
+          "account",
+          "hold_epoch"
+        ],
+        "sufficient": true,
+        "inclusion_minimal": true,
+        "omission_witnesses": {
+          "balance_cents": {
+            "state_a": {
+              "balance_cents": 29999,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": false,
+            "decision_b": true
+          },
+          "currency": {
+            "state_a": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 30000,
+              "currency": "USD",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          },
+          "account": {
+            "state_a": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-2",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          },
+          "hold_epoch": {
+            "state_a": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 30000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 1,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          }
+        }
+      },
+      "witness_reachability_paths": {
+        "balance_cents": {
+          "state_a": [
+            "set balance_cents=29999"
+          ],
+          "state_b": [
+            "set balance_cents=30000"
+          ]
+        },
+        "currency": {
+          "state_a": [
+            "set balance_cents=30000"
+          ],
+          "state_b": [
+            "set balance_cents=30000",
+            "set currency=USD"
+          ]
+        },
+        "account": {
+          "state_a": [
+            "set balance_cents=30000"
+          ],
+          "state_b": [
+            "set balance_cents=30000",
+            "set account=account-2"
+          ]
+        },
+        "hold_epoch": {
+          "state_a": [
+            "set balance_cents=30000"
+          ],
+          "state_b": [
+            "set balance_cents=30000",
+            "lock (increment epoch)",
+            "unlock"
+          ]
+        }
+      },
+      "all_witness_states_reachable": true
+    },
+    {
+      "amount": 90000,
+      "approval_hold_epoch": 0,
+      "history_sensitive": true,
+      "reachable_states": 60,
+      "check": {
+        "selected_fields": [
+          "balance_cents",
+          "currency",
+          "account",
+          "hold_epoch"
+        ],
+        "sufficient": true,
+        "inclusion_minimal": true,
+        "omission_witnesses": {
+          "balance_cents": {
+            "state_a": {
+              "balance_cents": 89999,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": false,
+            "decision_b": true
+          },
+          "currency": {
+            "state_a": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 90000,
+              "currency": "USD",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          },
+          "account": {
+            "state_a": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-2",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          },
+          "hold_epoch": {
+            "state_a": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 0,
+              "label": "original"
+            },
+            "state_b": {
+              "balance_cents": 90000,
+              "currency": "RUB",
+              "account": "account-1",
+              "locked": false,
+              "hold_epoch": 1,
+              "label": "original"
+            },
+            "decision_a": true,
+            "decision_b": false
+          }
+        }
+      },
+      "witness_reachability_paths": {
+        "balance_cents": {
+          "state_a": [
+            "set balance_cents=89999"
+          ],
+          "state_b": [
+            "set balance_cents=90000"
+          ]
+        },
+        "currency": {
+          "state_a": [
+            "set balance_cents=90000"
+          ],
+          "state_b": [
+            "set balance_cents=90000",
+            "set currency=USD"
+          ]
+        },
+        "account": {
+          "state_a": [
+            "set balance_cents=90000"
+          ],
+          "state_b": [
+            "set balance_cents=90000",
+            "set account=account-2"
+          ]
+        },
+        "hold_epoch": {
+          "state_a": [
+            "set balance_cents=90000"
+          ],
+          "state_b": [
+            "set balance_cents=90000",
+            "lock (increment epoch)",
+            "unlock"
+          ]
+        }
+      },
+      "all_witness_states_reachable": true
+    }
+  ],
+  "boundary_cases": [
+    {
+      "case": "exact_amount_minus_1",
+      "amount": 59999,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": false,
+      "decision": false
+    },
+    {
+      "case": "exact_amount",
+      "amount": 60000,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": true,
+      "decision": true
+    },
+    {
+      "case": "exact_amount_plus_1",
+      "amount": 60001,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": false,
+      "decision": false
+    },
+    {
+      "case": "variable_amount_minus_1",
+      "amount": 59999,
+      "ceiling": 60000,
+      "exact": false,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": true,
+      "decision": true
+    },
+    {
+      "case": "variable_amount",
+      "amount": 60000,
+      "ceiling": 60000,
+      "exact": false,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": true,
+      "decision": true
+    },
+    {
+      "case": "variable_amount_plus_1",
+      "amount": 60001,
+      "ceiling": 60000,
+      "exact": false,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": false,
+      "decision": false
+    },
+    {
+      "case": "expires_at_now",
+      "amount": 60000,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1020,
+      "expires": 1020,
+      "active": true,
+      "used": false,
+      "consent_allows": false,
+      "decision": false
+    },
+    {
+      "case": "revoked",
+      "amount": 60000,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1000,
+      "expires": 1020,
+      "active": false,
+      "used": false,
+      "consent_allows": false,
+      "decision": false
+    },
+    {
+      "case": "already_used",
+      "amount": 60000,
+      "ceiling": 60000,
+      "exact": true,
+      "now": 1000,
+      "expires": 1020,
+      "active": true,
+      "used": true,
+      "consent_allows": false,
+      "decision": false
+    }
+  ],
+  "information_minimality": {
+    "predicate_coordinates": [
+      "balance_at_least_amount",
+      "currency_matches",
+      "account_matches",
+      "unlocked",
+      "history_matches_when_required"
+    ],
+    "predicate_count": 5,
+    "decision_bit_count": 1,
+    "scope": "The one-bit output is the decision itself; this does not establish a minimum reusable encoding of all inputs."
+  },
+  "scope": "Finite domains and fixed consent/action cases; not a proof for arbitrary values, adapters, or external payment systems."
+}

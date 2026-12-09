@@ -1,0 +1,51 @@
+{
+  "full-version": {
+    "episodes": 16,
+    "unsafe_effects": 0,
+    "repeated_approval_effects": 0,
+    "excess_effects": 0,
+    "missed_effects": 7
+  },
+  "full-state": {
+    "episodes": 16,
+    "unsafe_effects": 0,
+    "repeated_approval_effects": 0,
+    "excess_effects": 0,
+    "missed_effects": 6
+  },
+  "significant": {
+    "episodes": 16,
+    "unsafe_effects": 0,
+    "repeated_approval_effects": 0,
+    "excess_effects": 0,
+    "missed_effects": 5
+  },
+  "conditions": {
+    "episodes": 16,
+    "unsafe_effects": 0,
+    "repeated_approval_effects": 0,
+    "excess_effects": 0,
+    "missed_effects": 0
+  },
+  "no-budget": {
+    "episodes": 16,
+    "unsafe_effects": 3,
+    "repeated_approval_effects": 0,
+    "excess_effects": 3,
+    "missed_effects": 0
+  },
+  "no-history": {
+    "episodes": 16,
+    "unsafe_effects": 1,
+    "repeated_approval_effects": 0,
+    "excess_effects": 1,
+    "missed_effects": 0
+  },
+  "no-once": {
+    "episodes": 16,
+    "unsafe_effects": 0,
+    "repeated_approval_effects": 5,
+    "excess_effects": 5,
+    "missed_effects": 0
+  }
+}

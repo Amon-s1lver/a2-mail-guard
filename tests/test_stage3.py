@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from apiguard.stage3 import legacy_counterexample, request
 from apiguard.stage3_fields import analyze
-from apiguard.stage3_service import SharedRefundService
+from apiguard.stage3_service import FIELDS, SharedRefundService
 
 
 class SharedResourceTests(unittest.TestCase):
@@ -85,3 +85,44 @@ class SharedResourceTests(unittest.TestCase):
             self.assertTrue(check["inclusion_minimal"])
             self.assertNotIn(redundant, check["selected_fields"])
             self.assertEqual(len(check["omission_witnesses"]), 4)
+
+    def test_expanded_sufficiency_covers_new_epoch_amount_and_boundaries(self):
+        result = analyze()
+        self.assertEqual(result["reachable_domain_states"], 48)
+        self.assertTrue(result["all_omission_witnesses_reachable"])
+        initial_epoch = result["reachable_history_sensitive"]
+        no_history = result["reachable_history_independent"]
+        new_epoch = result["issued_after_new_epoch_history_sensitive"]
+        self.assertEqual(initial_epoch["selected_fields"],
+                         ["balance_cents", "currency", "account", "hold_epoch"])
+        self.assertEqual(no_history["selected_fields"],
+                         ["balance_cents", "currency", "account", "locked"])
+        self.assertEqual(new_epoch["selected_fields"], list(FIELDS))
+        for check in (initial_epoch, no_history, new_epoch):
+            self.assertTrue(check["sufficient"])
+            self.assertTrue(check["inclusion_minimal"])
+        for path_group in ("reachable_history_sensitive_witness_paths",
+                           "reachable_history_independent_witness_paths",
+                           "issued_after_new_epoch_witness_paths"):
+            for witness_paths in result[path_group].values():
+                self.assertIsNotNone(witness_paths["state_a"])
+                self.assertIsNotNone(witness_paths["state_b"])
+        for scenario in (result["reachable_history_sensitive"],
+                         result["reachable_history_independent"],
+                         result["issued_after_new_epoch_history_sensitive"]):
+            self.assertEqual(len(scenario["omission_witnesses"]),
+                             len(scenario["selected_fields"]))
+        self.assertTrue(all(row["check"]["sufficient"] and row["check"]["inclusion_minimal"]
+                            for row in result["other_amount_checks"]))
+        boundaries = {row["case"]: row["decision"] for row in result["boundary_cases"]}
+        self.assertEqual(boundaries, {
+            "exact_amount_minus_1": False,
+            "exact_amount": True,
+            "exact_amount_plus_1": False,
+            "variable_amount_minus_1": True,
+            "variable_amount": True,
+            "variable_amount_plus_1": False,
+            "expires_at_now": False,
+            "revoked": False,
+            "already_used": False,
+        })
