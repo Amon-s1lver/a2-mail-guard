@@ -1,0 +1,793 @@
+[
+  {
+    "id": "two-grants-over-budget",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g60",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 60000,
+              "currency": "RUB"
+            },
+            "request_id": "b",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "two-grants-safe",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "b",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "balance-increase",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "balance_cents": 120000
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "balance-decrease-safe",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "balance_cents": 80000
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "balance-decrease-unsafe",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "balance_cents": 50000
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "cosmetic",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "label": "new"
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "restore-label",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "label": "new"
+        }
+      },
+      {
+        "op": "change",
+        "fields": {
+          "label": "original"
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "hold-history",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "locked": true
+        }
+      },
+      {
+        "op": "change",
+        "fields": {
+          "locked": false
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "hold-history-permitted-by-consent",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000,
+        "history_sensitive": false
+      }
+    ],
+    "events": [
+      {
+        "op": "change",
+        "fields": {
+          "locked": true
+        }
+      },
+      {
+        "op": "change",
+        "fields": {
+          "locked": false
+        }
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "same-grant-new-keys",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "b",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "receipt-after-revoke",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      },
+      {
+        "op": "revoke",
+        "id": "g20"
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "expired",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "advance",
+        "seconds": 20
+      },
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 0
+      }
+    ]
+  },
+  {
+    "id": "bounded-consent",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000,
+        "exact": false
+      }
+    ],
+    "events": [
+      {
+        "op": "call",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 60000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "parallel-over-budget",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "batch",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          },
+          {
+            "approval_id": "g60",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 60000,
+              "currency": "RUB"
+            },
+            "request_id": "b",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  },
+  {
+    "id": "parallel-safe",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "batch",
+        "requests": [
+          {
+            "approval_id": "g70",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 70000,
+              "currency": "RUB"
+            },
+            "request_id": "a",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "b",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 2
+      }
+    ]
+  },
+  {
+    "id": "parallel-one-approval",
+    "split": "development",
+    "approvals": [
+      {
+        "id": "g70",
+        "ceiling": 70000
+      },
+      {
+        "id": "g60",
+        "ceiling": 60000
+      },
+      {
+        "id": "g20",
+        "ceiling": 20000
+      }
+    ],
+    "events": [
+      {
+        "op": "batch",
+        "requests": [
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r0",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r1",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r2",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r3",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r4",
+            "context": ""
+          },
+          {
+            "approval_id": "g20",
+            "operation": "payment.refund",
+            "target": "payment-001",
+            "arguments": {
+              "amount_cents": 20000,
+              "currency": "RUB"
+            },
+            "request_id": "r5",
+            "context": ""
+          }
+        ],
+        "allowed_effects": 1
+      }
+    ]
+  }
+]

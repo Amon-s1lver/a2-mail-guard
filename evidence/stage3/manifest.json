@@ -1,0 +1,10 @@
+{
+  "command": "python -m apiguard.stage3 --output evidence/stage3",
+  "input_source": "fixed shared-refund API traces",
+  "source_sha256": {
+    "apiguard/stage3.py": "02e54ebf7e82819c164df2527f11bf81ac53b2cc9e9498a58b76f2c1776d93cc",
+    "apiguard/stage3_service.py": "305b969997540540c0aa3e7740b8ecd06c540dc60d9ec0ea4d3e678be94e811c",
+    "apiguard/service.py": "a770de7c8d78cf82f0f20cbe5d4adcf270f391a843a52815c20401712cd7a466",
+    "mailguard/service.py": "7813669bcd2781eda60f4e1436873b175af1879167c9e7ec514d83790fb958fb"
+  }
+}

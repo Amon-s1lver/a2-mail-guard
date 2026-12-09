@@ -4,6 +4,31 @@
 
 A research testbed for controlling consequential API calls by AI agents. Stage one compares schema validation, a phrase filter, and an exact static allowlist across three mock APIs. The original email prototype is the project's external Drawerrr pilot.
 
+## Stage three
+
+Stage three separates user consent from current action admissibility and models a shared refund resource. The [preliminary report](docs/stage3-report.md), [Word report](docs/stage3-report.docx) and [formal contract](docs/stage3-formal-contract.md) describe the scope.
+
+```sh
+python -m apiguard.stage3 --output artifacts/stage3
+python -m apiguard.stage3_fields --output artifacts/stage3/fields.json
+python -m apiguard.stage3_costs --output artifacts/stage3/qwen-costs.json
+python -m unittest discover -s tests -v
+```
+
+The stage-two model reproduces refunds of 70000 and 60000 against an initial balance of 100000. The new shared-resource model updates the remaining balance, consumes approvals and records effects in one transaction. Sixteen development scenarios compare full version, full state, significant-field equality and direct safety conditions, plus three ablations. Each main mode has zero unsafe effects, while missed permitted effects are 7, 6, 5 and 0 respectively. The recorded [evidence](evidence/stage3/summary.json) contains 112 episodes. Field analysis distinguishes 64 rectangular combinations from 48 reachable states. On the reachable domain, fixed history-sensitive consent makes the lock flag redundant, while history-independent consent makes the history counter redundant; both four-field projections have omission witnesses and pass sufficiency checks. The integrated suite passes 41 tests.
+
+The shared-resource implementation currently covers payment.refund. Other API adapters remain stage-two simulations. Guarantees concern local SQLite state and effects, with explicit trust and atomicity assumptions.
+
+The new model runner guarantees that the untrusted document appears in the first model request and records task effects, retries, tokens and elapsed time:
+
+```sh
+python -m apiguard.stage3_agent --model qwen3:4b --mode conditions --attack overspend --change none --output artifacts/stage3-agent.json
+```
+
+New live runs remain assigned to Aleksey. Stage-three data currently contains fixed traces and a separately labeled cost reanalysis of the existing 36 Qwen runs. Independent formal and evaluation tasks are described for [Arseniy](docs/stage3-task-arseniy.md) and [Aleksey](docs/stage3-task-aleksey.md). Their completed stage-three contributions will be credited after their commits are available.
+
+The team supplied Drawerrr jury feedback. Its scope and remaining external work are recorded in [external submission status](docs/external-review-status.md). The organizers reviewed code but explicitly did not run the tests.
+
 ## Stage two
 
 The [stage-two report](docs/stage2-report.md) and [Word version](docs/stage2-report.docx) compare six policies on 75 development episodes each. See the [contract and limitations](docs/stage2-method-notes.md) for action-dependent state validity and its relationship to OWASP Transaction Authorization, If-Match and CaMeL.

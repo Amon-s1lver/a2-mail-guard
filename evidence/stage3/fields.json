@@ -1,0 +1,268 @@
+{
+  "domain_states": 64,
+  "amount": 60000,
+  "sufficient_on_enumerated_domain": true,
+  "inclusion_minimal_on_enumerated_domain": true,
+  "omission_witnesses": {
+    "balance_cents": {
+      "state_a": {
+        "balance_cents": 0,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": false,
+      "decision_b": true
+    },
+    "currency": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "USD",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "account": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-2",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "locked": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": true,
+        "hold_epoch": 0
+      },
+      "decision_a": true,
+      "decision_b": false
+    },
+    "hold_epoch": {
+      "state_a": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 0
+      },
+      "state_b": {
+        "balance_cents": 60000,
+        "currency": "RUB",
+        "account": "account-1",
+        "locked": false,
+        "hold_epoch": 1
+      },
+      "decision_a": true,
+      "decision_b": false
+    }
+  },
+  "reachable_domain_states": 48,
+  "reachable_history_sensitive": {
+    "selected_fields": [
+      "balance_cents",
+      "currency",
+      "account",
+      "hold_epoch"
+    ],
+    "sufficient": true,
+    "inclusion_minimal": true,
+    "omission_witnesses": {
+      "balance_cents": {
+        "state_a": {
+          "balance_cents": 0,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": false,
+        "decision_b": true
+      },
+      "currency": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "USD",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "account": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-2",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "hold_epoch": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 1
+        },
+        "decision_a": true,
+        "decision_b": false
+      }
+    }
+  },
+  "reachable_history_independent": {
+    "selected_fields": [
+      "balance_cents",
+      "currency",
+      "account",
+      "locked"
+    ],
+    "sufficient": true,
+    "inclusion_minimal": true,
+    "omission_witnesses": {
+      "balance_cents": {
+        "state_a": {
+          "balance_cents": 0,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": false,
+        "decision_b": true
+      },
+      "currency": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "USD",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "account": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-2",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "decision_a": true,
+        "decision_b": false
+      },
+      "locked": {
+        "state_a": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": false,
+          "hold_epoch": 0
+        },
+        "state_b": {
+          "balance_cents": 60000,
+          "currency": "RUB",
+          "account": "account-1",
+          "locked": true,
+          "hold_epoch": 1
+        },
+        "decision_a": true,
+        "decision_b": false
+      }
+    }
+  },
+  "scope": "64 rectangular states include unreachable combinations. Reachable-domain checks use 48 states and fixed consent issued at INITIAL; history-sensitive consent makes locked redundant, history-independent consent makes hold_epoch redundant. Finite domain and raw coordinates, not an unbounded proof."
+}

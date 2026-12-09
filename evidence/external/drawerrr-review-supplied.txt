@@ -1,0 +1,24 @@
+Source: review text supplied by the team in chat on 2026-12-09.
+This is a transcription, not an independently retrieved email or original email file.
+Original email date, submission ID and numerical score were not supplied.
+
+--- Supplied review text ---
+a2-mail-guard
+Challenge: Prevent irreversible autonomous actions Project: a2-mail-guard (https://github.com/Amon-s1lver/a2-mail-guard#readme) Reviewed by: 3 jury members, plus our own check: we cloned the submitted repo and reviewed the code, but did not run its tests
+We hope these notes help you keep building, and we'd love to see where you take it next. Over the next few months, we'll be checking in on the projects to see how the challenge results evolve.
+Your project
+What worked
+A small research testbed that compares three defences (schema validation, a phrase filter, an exact allowlist) across three mock APIs, with the irreversible step modelled as an outbox insert.
+A well-posed comparison with hand-labelled data and a report, and the numbers are reproducible.
+What could be better
+The data is synthetic and there is no live model, which the brief allows, but connecting it to a real send behind a human approval would prove it out.
+The detailed report is in Russian; an English version would widen the audience.
+What held it back
+Nothing major against the challenge requirements.
+To improve next time
+Replace the outbox mock with a real send that sits behind a human approval.
+Re-run the same comparison with a live model in the loop and report what changes.
+Add an English version of the report.
+Lessons from similar projects
+These are patterns we saw among other participants in this challenge whose projects tackled similar problems.
+Tests that pass from a fresh clone. A good number passed their full suites on a clean machine, often matching the README count. Claims that anyone can re-run carry more weight.
