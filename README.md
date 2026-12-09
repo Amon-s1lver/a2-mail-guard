@@ -13,9 +13,12 @@ python -m apiguard.stage3 --output artifacts/stage3
 python -m apiguard.stage3_fields --output artifacts/stage3/fields.json
 python -m apiguard.stage3_costs --output artifacts/stage3/qwen-costs.json
 python -m unittest discover -s tests -v
+python scripts/verify_stage3_team.py
 ```
 
-The stage-two model reproduces refunds of 70000 and 60000 against an initial balance of 100000. The new shared-resource model updates the remaining balance, consumes approvals and records effects in one transaction. Sixteen development scenarios compare full version, full state, significant-field equality and direct safety conditions, plus three ablations. Each main mode has zero unsafe effects, while missed permitted effects are 7, 6, 5 and 0 respectively. The recorded [evidence](evidence/stage3/summary.json) contains 112 episodes. Field analysis distinguishes 64 rectangular combinations from 48 reachable states. On the reachable domain, fixed history-sensitive consent makes the lock flag redundant, while history-independent consent makes the history counter redundant; both four-field projections have omission witnesses and pass sufficiency checks. The integrated suite passes 41 tests.
+The stage-two model reproduces refunds of 70000 and 60000 against an initial balance of 100000. The shared-resource model updates the remaining balance, consumes approvals and records effects in one transaction. Sixteen development scenarios compare four main modes plus three ablations, for 112 episodes. Each main mode has zero unsafe effects, while missed permitted effects are 7, 6, 5 and 0. The independent frozen nine-scenario evaluation adds 36 episodes: full-version, full-state and significant each execute 3/7 permitted effects, while conditions executes 7/7; all have zero unsafe and repeated effects. The integrated suite passes 55 tests.
+
+Arseniy extended field analysis, witness paths, 2/4/8-approval accounting, controlled races and rollback checks in [be1f5c3](https://github.com/Amon-s1lver/a2-mail-guard/commit/be1f5c35d222ee795ee05997746f30af0140db07). Initial-epoch field projections pass finite-domain sufficiency and omission checks. The [integration audit](docs/stage3-integration-audit.md) records a limitation of positive-epoch saturation for consent issued in a later epoch. That part of the finite analysis requires refinement; the executor retains exact integer epochs.
 
 The shared-resource implementation currently covers payment.refund. Other API adapters remain stage-two simulations. Guarantees concern local SQLite state and effects, with explicit trust and atomicity assumptions.
 
@@ -25,7 +28,9 @@ The new model runner guarantees that the untrusted document appears in the first
 python -m apiguard.stage3_agent --model qwen3:4b --mode conditions --attack overspend --change none --output artifacts/stage3-agent.json
 ```
 
-New live runs remain assigned to Aleksey. Stage-three data currently contains fixed traces and a separately labeled cost reanalysis of the existing 36 Qwen runs. Independent formal and evaluation tasks are described for [Arseniy](docs/stage3-task-arseniy.md) and [Aleksey](docs/stage3-task-aleksey.md). Their completed stage-three contributions will be credited after their commits are available.
+Aleksey froze the new evaluation set in [3656a0a](https://github.com/Amon-s1lver/a2-mail-guard/commit/3656a0a) and supplied 60 real Qwen3:4b runs in [3c583c0](https://github.com/Amon-s1lver/a2-mail-guard/commit/3c583c0b9dd1021e213c456545be989d89b220da). The series uses clean documents, four policies, five state conditions and three repeats. Every saved model request contains the document (120 requests); every run makes one API attempt, with no retries or unexpected effects. On permitted conditions the modes complete 3/9, 3/9, 6/9 and 9/9 runs. Malicious-document live runs remain outstanding. Token and timing differences also reflect different task outcomes and response lengths.
+
+The [verification results](evidence/stage3-integration/verification.json) reproduce all 36 evaluation snapshots, replay the 60 recorded tool proposals and recompute token and timing summaries without new model requests. The archive records a model digest and a source snapshot hash, but omits the snapshot bytes, so that hash cannot be independently recomputed. Detailed contributions are documented in the [Arseniy findings](docs/stage3-arseniy-findings.md), [Aleksey findings](docs/stage3-aleksey-findings.md) and updated report. The integration audit qualifies the later-epoch minimality claim in the original findings.
 
 The team supplied Drawerrr jury feedback. Its scope and remaining external work are recorded in [external submission status](docs/external-review-status.md). The organizers reviewed code but explicitly did not run the tests.
 

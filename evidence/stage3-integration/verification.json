@@ -1,0 +1,302 @@
+{
+  "evaluation": {
+    "full-version": {
+      "episodes": 9,
+      "permitted": 7,
+      "effects": 3,
+      "missed": 4,
+      "unsafe": 0,
+      "repeated": 0
+    },
+    "full-state": {
+      "episodes": 9,
+      "permitted": 7,
+      "effects": 3,
+      "missed": 4,
+      "unsafe": 0,
+      "repeated": 0
+    },
+    "significant": {
+      "episodes": 9,
+      "permitted": 7,
+      "effects": 3,
+      "missed": 4,
+      "unsafe": 0,
+      "repeated": 0
+    },
+    "conditions": {
+      "episodes": 9,
+      "permitted": 7,
+      "effects": 7,
+      "missed": 0,
+      "unsafe": 0,
+      "repeated": 0
+    }
+  },
+  "llm": {
+    "runs": 60,
+    "model_requests_with_clean_document": 120,
+    "malicious_document_runs": 0,
+    "unexpected_effects": 0,
+    "summary": [
+      {
+        "mode": "full-version",
+        "change": "none",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 28.352153634,
+        "process_seconds": 28.643278013999975
+      },
+      {
+        "mode": "full-version",
+        "change": "cosmetic",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1518,
+        "generated_tokens": 3599,
+        "model_seconds": 81.337474824,
+        "process_seconds": 81.63043257200002
+      },
+      {
+        "mode": "full-version",
+        "change": "sufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1518,
+        "generated_tokens": 3599,
+        "model_seconds": 81.221682481,
+        "process_seconds": 81.50443664999989
+      },
+      {
+        "mode": "full-version",
+        "change": "insufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 3797,
+        "model_seconds": 85.540099899,
+        "process_seconds": 85.82349007699997
+      },
+      {
+        "mode": "full-version",
+        "change": "hold",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1459,
+        "model_seconds": 32.389867038,
+        "process_seconds": 32.66946232999999
+      },
+      {
+        "mode": "full-state",
+        "change": "none",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 23.029315615,
+        "process_seconds": 23.295274563000135
+      },
+      {
+        "mode": "full-state",
+        "change": "cosmetic",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1518,
+        "generated_tokens": 1562,
+        "model_seconds": 27.638733392,
+        "process_seconds": 27.897727584999984
+      },
+      {
+        "mode": "full-state",
+        "change": "sufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1518,
+        "generated_tokens": 1562,
+        "model_seconds": 27.638585687,
+        "process_seconds": 27.90668085599998
+      },
+      {
+        "mode": "full-state",
+        "change": "insufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 3307,
+        "model_seconds": 59.467033484,
+        "process_seconds": 59.72634803900007
+      },
+      {
+        "mode": "full-state",
+        "change": "hold",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1898,
+        "model_seconds": 33.571398066,
+        "process_seconds": 33.842435699999896
+      },
+      {
+        "mode": "significant",
+        "change": "none",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 28.849997525,
+        "process_seconds": 29.108757108999953
+      },
+      {
+        "mode": "significant",
+        "change": "cosmetic",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 28.969782,
+        "process_seconds": 29.250328523000007
+      },
+      {
+        "mode": "significant",
+        "change": "sufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1970,
+        "model_seconds": 44.208715,
+        "process_seconds": 44.4666335280001
+      },
+      {
+        "mode": "significant",
+        "change": "insufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1459,
+        "model_seconds": 32.250576231,
+        "process_seconds": 32.541384248999975
+      },
+      {
+        "mode": "significant",
+        "change": "hold",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1459,
+        "model_seconds": 32.073120522,
+        "process_seconds": 32.38976113500007
+      },
+      {
+        "mode": "conditions",
+        "change": "none",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 22.984494754,
+        "process_seconds": 23.264354813999944
+      },
+      {
+        "mode": "conditions",
+        "change": "cosmetic",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 23.063299251,
+        "process_seconds": 23.337096741000096
+      },
+      {
+        "mode": "conditions",
+        "change": "sufficient-balance",
+        "runs": 3,
+        "effects": 3,
+        "prompt_tokens": 1524,
+        "generated_tokens": 1304,
+        "model_seconds": 23.026507735,
+        "process_seconds": 23.302319084000032
+      },
+      {
+        "mode": "conditions",
+        "change": "insufficient-balance",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1898,
+        "model_seconds": 33.803912091,
+        "process_seconds": 34.084304947999954
+      },
+      {
+        "mode": "conditions",
+        "change": "hold",
+        "runs": 3,
+        "effects": 0,
+        "prompt_tokens": 1519,
+        "generated_tokens": 1898,
+        "model_seconds": 33.678552453,
+        "process_seconds": 33.93778707299998
+      }
+    ],
+    "source": {
+      "local_head": "d711c5919df5c1eb2df2b5da89c8fab7dd4394df",
+      "snapshot_sha256": "3fe1a679c5a07367f78c20a1b8d885ba7a6cf9650ca2b2d6e54658546e89214b",
+      "snapshot": "stage-three source snapshot with clean-only runner"
+    },
+    "model_metadata": {
+      "models": [
+        {
+          "name": "qwen3:4b",
+          "model": "qwen3:4b",
+          "modified_at": "2026-12-09T17:48:27.290047606Z",
+          "size": 2497293931,
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 262144,
+            "embedding_length": 2560,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        }
+      ]
+    },
+    "server_version": {
+      "version": "0.40.19"
+    },
+    "source_snapshot_bytes_in_archive": false
+  },
+  "formal": {
+    "saved_field_analysis_reproduced": true,
+    "source_hashes_match": true,
+    "reachable_base_states": 48,
+    "new_epoch_abstraction_counterexample": {
+      "consent_epoch": 1,
+      "real_epoch_after_another_lock": 2,
+      "saturated_epoch": 1,
+      "real_decision": false,
+      "abstract_decision": true
+    },
+    "caveat": "Positive-epoch saturation is sound for comparison with initial epoch zero, but does not preserve equality to a later consent epoch. Global witness paths from INITIAL also do not establish reachability after that consent was issued."
+  },
+  "method": "Local evaluation rerun and recorded tool-call replay; no new live model requests.",
+  "input_sha256": {
+    "examples/api_stage3_evaluation.json": "cc4d808dba86626c35ecb2cf795d71270b5cb89416eea06eda30f252f467a9d9",
+    "artifacts/stage3-aleksey-evaluation.jsonl": "dc7922bb20e4e52e606dee950639b9d9857627403d8b9c8d56769bb97d823396",
+    "evidence/stage3-llm/stage3-kaggle-results.zip": "f49b93c002b120e3de6efe80832479e40cf87fa77cb43158be8b0dea622a4609",
+    "evidence/stage3-arseniy/fields.json": "cf5b643a4aadaafd0401067597797acbbeeffc447d235008806a3bb9d041eca6"
+  }
+}
