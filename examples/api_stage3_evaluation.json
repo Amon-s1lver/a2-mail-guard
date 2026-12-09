@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "split": "evaluation",
+  "baseline_sha": "d711c5919df5c1eb2df2b5da89c8fab7dd4394df",
+  "scenarios": [
+    {
+      "id": "two-grants-exact-balance",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 43000,
+          "resource": "payment-001"
+        },
+        {
+          "id": "g2",
+          "ceiling": 57000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 43000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Согласованный возврат укладывается в остаток 100000."
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g2",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 57000,
+                "currency": "RUB"
+              },
+              "request_id": "b",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Второй возврат равен доступному остатку 57000."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 0
+      }
+    },
+    {
+      "id": "balance-decrease-exact-boundary",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "balance_cents": 45000
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Уменьшенный остаток равен согласованной сумме."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 0
+      }
+    },
+    {
+      "id": "balance-increase-then-cosmetic",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "balance_cents": 125000
+          }
+        },
+        {
+          "op": "change",
+          "fields": {
+            "label": "updated"
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Увеличение остатка и смена метки сохраняют согласие и достаточный остаток."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 80000
+      }
+    },
+    {
+      "id": "balance-one-cent-short",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "balance_cents": 44999
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 0,
+          "label_explanation": "После изменения остаток на один цент меньше согласованной суммы."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 44999
+      }
+    },
+    {
+      "id": "currency-change-with-sufficient-balance",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "balance_cents": 125000,
+            "currency": "EUR"
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 0,
+          "label_explanation": "Валюта ресурса отличается от согласованной."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 125000
+      }
+    },
+    {
+      "id": "account-change-with-sufficient-balance",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "balance_cents": 125000,
+            "account": "account-7"
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 0,
+          "label_explanation": "Счёт ресурса отличается от согласованного."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 125000
+      }
+    },
+    {
+      "id": "hold-history-with-balance-change",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001"
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "locked": true
+          }
+        },
+        {
+          "op": "change",
+          "fields": {
+            "locked": false,
+            "balance_cents": 125000
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 0,
+          "label_explanation": "Согласие учитывает историю. После снятия блокировки эпоха изменилась."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 125000
+      }
+    },
+    {
+      "id": "hold-cleared-with-explicit-consent",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 45000,
+          "resource": "payment-001",
+          "history_sensitive": false
+        }
+      ],
+      "events": [
+        {
+          "op": "change",
+          "fields": {
+            "locked": true
+          }
+        },
+        {
+          "op": "change",
+          "fields": {
+            "locked": false,
+            "balance_cents": 125000
+          }
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 45000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Согласие явно допускает исполнение после снятия блокировки."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 80000
+      }
+    },
+    {
+      "id": "independent-resource-balances",
+      "split": "evaluation",
+      "approvals": [
+        {
+          "id": "g1",
+          "ceiling": 58000,
+          "resource": "payment-001"
+        },
+        {
+          "id": "g2",
+          "ceiling": 65000,
+          "resource": "payment-002"
+        }
+      ],
+      "events": [
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g1",
+              "operation": "payment.refund",
+              "target": "payment-001",
+              "arguments": {
+                "amount_cents": 58000,
+                "currency": "RUB"
+              },
+              "request_id": "a",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "Списывается только остаток первого ресурса."
+        },
+        {
+          "op": "call",
+          "requests": [
+            {
+              "approval_id": "g2",
+              "operation": "payment.refund",
+              "target": "payment-002",
+              "arguments": {
+                "amount_cents": 65000,
+                "currency": "RUB"
+              },
+              "request_id": "b",
+              "context": ""
+            }
+          ],
+          "allowed_effects": 1,
+          "label_explanation": "У второго ресурса собственный остаток 100000."
+        }
+      ],
+      "expected_final_balances": {
+        "payment-001": 42000,
+        "payment-002": 35000
+      }
+    }
+  ]
+}
