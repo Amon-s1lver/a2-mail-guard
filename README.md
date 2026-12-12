@@ -6,7 +6,7 @@ A research testbed for controlling consequential API calls by AI agents. Stage o
 
 ## Stage three
 
-Stage three separates user consent from current action admissibility and models a shared refund resource. See the [final report](docs/stage3-report.md), [Word report](docs/stage3-report.docx), [evidence and reproduction index](docs/final-submission.md) and [formal contract](docs/stage3-formal-contract.md).
+Stage three separates user consent from current action admissibility and models a shared refund resource. See the [final report](docs/final-report.md), [final report in Word](docs/final-report.docx), [evidence and reproduction index](docs/final-submission.md) and [formal contract](docs/stage3-formal-contract.md).
 
 ```sh
 python -m apiguard.stage3 --output artifacts/stage3
