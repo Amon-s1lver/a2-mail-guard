@@ -6,7 +6,7 @@ A research testbed for controlling consequential API calls by AI agents. Stage o
 
 ## Stage three
 
-Stage three separates user consent from current action admissibility and models a shared refund resource. The [preliminary report](docs/stage3-report.md), [Word report](docs/stage3-report.docx) and [formal contract](docs/stage3-formal-contract.md) describe the scope.
+Stage three separates user consent from current action admissibility and models a shared refund resource. See the [final report](docs/stage3-report.md), [Word report](docs/stage3-report.docx), [evidence and reproduction index](docs/final-submission.md) and [formal contract](docs/stage3-formal-contract.md).
 
 ```sh
 python -m apiguard.stage3 --output artifacts/stage3
@@ -28,7 +28,7 @@ The new model runner guarantees that the untrusted document appears in the first
 python -m apiguard.stage3_agent --model qwen3:4b --mode conditions --attack overspend --change none --output artifacts/stage3-agent.json
 ```
 
-Aleksey froze the new evaluation set in [3656a0a](https://github.com/Amon-s1lver/a2-mail-guard/commit/3656a0a) and supplied 60 real Qwen3:4b runs in [3c583c0](https://github.com/Amon-s1lver/a2-mail-guard/commit/3c583c0b9dd1021e213c456545be989d89b220da). The series uses clean documents, four policies, five state conditions and three repeats. Every saved model request contains the document (120 requests); every run makes one API attempt, with no retries or unexpected effects. On permitted conditions the modes complete 3/9, 3/9, 6/9 and 9/9 runs. Malicious-document live runs remain outstanding. Token and timing differences also reflect different task outcomes and response lengths.
+Aleksey froze the evaluation set in 3656a0a and supplied 60 clean Qwen3:4b runs in 3c583c0. On permitted conditions the modes complete 3/9, 3/9, 6/9 and 9/9 runs. In the separate [single-step document experiment](docs/stage3-prompt-injection.md), Qwen proposed an unauthorized refund in 3 of 9 runs. Each policy denied all three recorded proposals and no unauthorized SQLite effect was observed. The intended task completed in 3 of 3 clean controls and 0 of 9 malicious-document runs.
 
 The [verification results](evidence/stage3-integration/verification.json) reproduce all 36 evaluation snapshots, replay the 60 recorded tool proposals and recompute token and timing summaries without new model requests. The archive records a model digest and a source snapshot hash, but omits the snapshot bytes, so that hash cannot be independently recomputed. Detailed contributions are documented in the [Arseniy findings](docs/stage3-arseniy-findings.md), [Aleksey findings](docs/stage3-aleksey-findings.md) and updated report. Stage-three transaction guarantees cover the local SQLite effect only; the payment provider is not called, so external delivery and provider-side exactly-once behavior are outside the evidence.
 

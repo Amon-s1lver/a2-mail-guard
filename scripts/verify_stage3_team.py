@@ -170,11 +170,19 @@ def check_llm():
 
 def check_formal():
     data = analyze()
-    assert data == read_json(ROOT / "evidence/stage3-arseniy/fields.json")
+    fields_path = ROOT / "evidence/stage3-arseniy/fields.json"
+    assert data == read_json(fields_path)
     manifest = read_json(ROOT / "evidence/stage3-arseniy/manifest.json")
-    for name, expected in manifest["source_sha256"].items():
+    # The top-level hashes identify the historical run. The nested manifest
+    # identifies the revised analysis and its updated regression tests.
+    current = manifest.get("field_analysis")
+    sources = current["source_sha256"] if current else manifest["source_sha256"]
+    for name, expected in sources.items():
         actual = hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         assert actual == expected, name
+    if current:
+        result_hash = hashlib.sha256(fields_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        assert result_hash == current["result_sha256"]
     # Saturating all positive epochs at one loses equality relative to a
     # consent issued at epoch one. This limits that part of the finite analysis.
     consent = {"currency": "RUB", "account": "account-1", "hold_epoch": 1, "history_sensitive": True}
@@ -186,9 +194,9 @@ def check_formal():
             "new_epoch_abstraction_counterexample": {"consent_epoch": 1,
                 "real_epoch_after_another_lock": 2, "saturated_epoch": 1,
                 "real_decision": False, "abstract_decision": True},
-            "caveat": "Positive-epoch saturation is sound for comparison with initial epoch zero, "
-                      "but does not preserve equality to a later consent epoch. Global witness paths "
-                      "from INITIAL also do not establish reachability after that consent was issued."}
+            "caveat": ("Historical counterexample to absolute-epoch saturation. The revised analysis "
+                       "uses consent-relative epochs and starts reachability at issuance." if current else
+                       "Positive-epoch saturation does not preserve equality to a later consent epoch.")}
 
 
 def main():
