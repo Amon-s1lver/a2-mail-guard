@@ -96,7 +96,7 @@
     }
   },
   "reachable_domain_states": 48,
-  "reachability_method": "breadth-first enumeration from INITIAL using resource value changes and lock/unlock transitions",
+  "reachability_method": "breadth-first enumeration from the unlocked state at consent issuance; epoch representatives preserve equality to the consent epoch and collapse later epochs",
   "reachable_history_sensitive": {
     "selected_fields": [
       "balance_cents",
@@ -361,7 +361,6 @@
       "balance_cents",
       "currency",
       "account",
-      "locked",
       "hold_epoch"
     ],
     "sufficient": true,
@@ -427,33 +426,13 @@
         "decision_a": true,
         "decision_b": false
       },
-      "locked": {
-        "state_a": {
-          "balance_cents": 60000,
-          "currency": "RUB",
-          "account": "account-1",
-          "locked": false,
-          "hold_epoch": 1,
-          "label": "original"
-        },
-        "state_b": {
-          "balance_cents": 60000,
-          "currency": "RUB",
-          "account": "account-1",
-          "locked": true,
-          "hold_epoch": 1,
-          "label": "original"
-        },
-        "decision_a": true,
-        "decision_b": false
-      },
       "hold_epoch": {
         "state_a": {
           "balance_cents": 60000,
           "currency": "RUB",
           "account": "account-1",
           "locked": false,
-          "hold_epoch": 0,
+          "hold_epoch": 1,
           "label": "original"
         },
         "state_b": {
@@ -461,62 +440,40 @@
           "currency": "RUB",
           "account": "account-1",
           "locked": false,
-          "hold_epoch": 1,
+          "hold_epoch": 2,
           "label": "original"
         },
-        "decision_a": false,
-        "decision_b": true
+        "decision_a": true,
+        "decision_b": false
       }
     }
   },
+  "issued_after_new_epoch_reachable_states": 60,
   "issued_after_new_epoch_witness_paths": {
     "balance_cents": {
       "state_a": [
-        "set balance_cents=59999",
-        "lock (increment epoch)",
-        "unlock"
+        "set balance_cents=59999"
       ],
       "state_b": [
-        "set balance_cents=60000",
-        "lock (increment epoch)",
-        "unlock"
+        "set balance_cents=60000"
       ]
     },
     "currency": {
       "state_a": [
-        "set balance_cents=60000",
-        "lock (increment epoch)",
-        "unlock"
+        "set balance_cents=60000"
       ],
       "state_b": [
         "set balance_cents=60000",
-        "set currency=USD",
-        "lock (increment epoch)",
-        "unlock"
+        "set currency=USD"
       ]
     },
     "account": {
       "state_a": [
-        "set balance_cents=60000",
-        "lock (increment epoch)",
-        "unlock"
+        "set balance_cents=60000"
       ],
       "state_b": [
         "set balance_cents=60000",
-        "set account=account-2",
-        "lock (increment epoch)",
-        "unlock"
-      ]
-    },
-    "locked": {
-      "state_a": [
-        "set balance_cents=60000",
-        "lock (increment epoch)",
-        "unlock"
-      ],
-      "state_b": [
-        "set balance_cents=60000",
-        "lock (increment epoch)"
+        "set account=account-2"
       ]
     },
     "hold_epoch": {
@@ -529,6 +486,16 @@
         "unlock"
       ]
     }
+  },
+  "post_consent_epoch_abstraction": {
+    "approval_epoch": 1,
+    "representatives": {
+      "equal_to_approval": 1,
+      "greater_than_approval": 2
+    },
+    "post_issuance_lock_transition": "1 -> 2; later lock transitions remain 2",
+    "post_issuance_unlock_transition": "hold_epoch unchanged",
+    "scope": "Consent is issued while unlocked; pre-issuance history is represented by approval_epoch and is not traversed in the fixed-consent state space."
   },
   "all_omission_witnesses_reachable": true,
   "other_amount_checks": [

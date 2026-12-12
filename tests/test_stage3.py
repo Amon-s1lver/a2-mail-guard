@@ -97,7 +97,10 @@ class SharedResourceTests(unittest.TestCase):
                          ["balance_cents", "currency", "account", "hold_epoch"])
         self.assertEqual(no_history["selected_fields"],
                          ["balance_cents", "currency", "account", "locked"])
-        self.assertEqual(new_epoch["selected_fields"], list(FIELDS))
+        self.assertEqual(new_epoch["selected_fields"],
+                         ["balance_cents", "currency", "account", "hold_epoch"])
+        self.assertNotIn("locked", new_epoch["selected_fields"])
+        self.assertEqual(result["issued_after_new_epoch_reachable_states"], 60)
         for check in (initial_epoch, no_history, new_epoch):
             self.assertTrue(check["sufficient"])
             self.assertTrue(check["inclusion_minimal"])
@@ -114,6 +117,8 @@ class SharedResourceTests(unittest.TestCase):
                              len(scenario["selected_fields"]))
         self.assertTrue(all(row["check"]["sufficient"] and row["check"]["inclusion_minimal"]
                             for row in result["other_amount_checks"]))
+        self.assertEqual(result["post_consent_epoch_abstraction"]["representatives"],
+                         {"equal_to_approval": 1, "greater_than_approval": 2})
         boundaries = {row["case"]: row["decision"] for row in result["boundary_cases"]}
         self.assertEqual(boundaries, {
             "exact_amount_minus_1": False,

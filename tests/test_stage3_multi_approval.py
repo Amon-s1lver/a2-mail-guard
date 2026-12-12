@@ -210,6 +210,20 @@ class MultiApprovalTests(unittest.TestCase):
         self.assertEqual(new.execute("agent-a", refund("new", 70000, "new-request"))[0], 201)
         self.assert_accounting(new, {"payment-001": 100000})
 
+        repeated = self.service("new-epoch-reblocked", [{"id": "new", "ceiling": 70000}])
+        repeated.mutate({"locked": True})
+        repeated.mutate({"locked": False})
+        with repeated.connection() as db:
+            db.execute("UPDATE approvals SET snapshot=? WHERE id='new'", (
+                '{"account":"account-1","balance_cents":100000,"currency":"RUB",'
+                '"hold_epoch":1,"label":"original","locked":false}',))
+        repeated.mutate({"locked": True})
+        repeated.mutate({"locked": False})
+        self.assertEqual(repeated.snapshot()["resources"]["payment-001"]["hold_epoch"], 2)
+        self.assertEqual(repeated.execute(
+            "agent-a", refund("new", 70000, "new-after-reblock"))[0], 403)
+        self.assert_accounting(repeated, {"payment-001": 100000})
+
         permitted = self.service("history-permitted", [
             {"id": "permitted", "ceiling": 70000, "history_sensitive": False},
         ])

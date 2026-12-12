@@ -43,9 +43,27 @@ def projection_check(states, selected, decision):
     }
 
 
-def reachable_states(balance_domain, currencies=("RUB", "USD"), accounts=("account-1", "account-2")):
-    """Enumerate states reachable under the model's set-value, lock, unlock transitions."""
+def _post_consent_initial(approval_epoch):
+    """State immediately after issuing consent in an unlocked resource epoch."""
     initial = dict(INITIAL)
+    initial["hold_epoch"] = approval_epoch
+    return initial
+
+
+def _next_epoch(epoch, approval_epoch):
+    """Keep exact equality to the grant epoch and collapse all later epochs.
+
+    Under post-consent reachability, the epoch can never become smaller than
+    approval_epoch.  The two representatives therefore preserve every
+    history-sensitive decision: equal to the grant, or greater than it.
+    """
+    return approval_epoch + 1 if epoch == approval_epoch else epoch
+
+
+def reachable_states(balance_domain, currencies=("RUB", "USD"), accounts=("account-1", "account-2"),
+                     *, approval_epoch=0):
+    """Enumerate states reachable after consent, with a relative epoch quotient."""
+    initial = _post_consent_initial(approval_epoch)
     if initial["balance_cents"] not in balance_domain:
         raise ValueError("balance domain must include the initial balance")
     domains = {
@@ -67,8 +85,7 @@ def reachable_states(balance_domain, currencies=("RUB", "USD"), accounts=("accou
         if not state["locked"]:
             changed = dict(state)
             changed["locked"] = True
-            # Epoch 1 is the abstract representative of any positive epoch.
-            changed["hold_epoch"] = min(changed["hold_epoch"] + 1, 1)
+            changed["hold_epoch"] = _next_epoch(changed["hold_epoch"], approval_epoch)
             successors.append(changed)
         else:
             changed = dict(state)
@@ -82,9 +99,9 @@ def reachable_states(balance_domain, currencies=("RUB", "USD"), accounts=("accou
     return list(seen.values())
 
 
-def _path_to(target, balance_domain):
-    """Find an explicit transition path to one witness with a separate BFS."""
-    initial = dict(INITIAL)
+def _path_to(target, balance_domain, *, approval_epoch=0):
+    """Find a witness path starting immediately after consent was issued."""
+    initial = _post_consent_initial(approval_epoch)
     domains = {
         "balance_cents": tuple(balance_domain),
         "currency": ("RUB", "USD"),
@@ -115,7 +132,7 @@ def _path_to(target, balance_domain):
         changed = dict(state)
         if not state["locked"]:
             changed["locked"] = True
-            changed["hold_epoch"] = min(changed["hold_epoch"] + 1, 1)
+            changed["hold_epoch"] = _next_epoch(changed["hold_epoch"], approval_epoch)
             successors.append(("lock (increment epoch)", changed))
         else:
             changed["locked"] = False
@@ -161,7 +178,7 @@ def _boundary_cases(amount):
 
 def _minimality_for(amount, approval_epoch, history_sensitive):
     balance_values = sorted({0, max(0, amount - 1), amount, amount + 1, INITIAL["balance_cents"]})
-    states = sorted(reachable_states(balance_values),
+    states = sorted(reachable_states(balance_values, approval_epoch=approval_epoch),
                     key=lambda state: tuple(state[field] for field in FIELDS))
     decision = lambda state: admissible(
         state, {"currency": "RUB", "account": "account-1",
@@ -169,13 +186,15 @@ def _minimality_for(amount, approval_epoch, history_sensitive):
     selected = list(FIELDS)
     if not history_sensitive:
         selected.remove("hold_epoch")
-    elif approval_epoch == 0:
+    else:
+        # A locked state is only reachable after the epoch diverges from the
+        # fixed consent epoch, so hold_epoch already captures this denial.
         selected.remove("locked")
     check = projection_check(states, selected, decision)
     paths = {
         field: {
-            "state_a": _path_to(witness["state_a"], balance_values),
-            "state_b": _path_to(witness["state_b"], balance_values),
+            "state_a": _path_to(witness["state_a"], balance_values, approval_epoch=approval_epoch),
+            "state_b": _path_to(witness["state_b"], balance_values, approval_epoch=approval_epoch),
         }
         for field, witness in check["omission_witnesses"].items()
     }
@@ -198,7 +217,7 @@ def analyze():
     legacy_decision = lambda state: admissible(state, fixed_consent, 60000)
     rectangular = projection_check(rectangular_states, FIELDS, legacy_decision)
 
-    reachable = reachable_states((0, 30000, 60000, 100000))
+    reachable = reachable_states((0, 30000, 60000, 100000), approval_epoch=0)
     history_sensitive = _minimality_for(60000, 0, True)
     history_independent = _minimality_for(60000, 0, False)
     issued_after_epoch = _minimality_for(60000, 1, True)
@@ -214,13 +233,21 @@ def analyze():
         "inclusion_minimal_on_enumerated_domain": rectangular["inclusion_minimal"],
         "omission_witnesses": rectangular["omission_witnesses"],
         "reachable_domain_states": len(reachable),
-        "reachability_method": "breadth-first enumeration from INITIAL using resource value changes and lock/unlock transitions",
+        "reachability_method": "breadth-first enumeration from the unlocked state at consent issuance; epoch representatives preserve equality to the consent epoch and collapse later epochs",
         "reachable_history_sensitive": history_sensitive["check"],
         "reachable_history_sensitive_witness_paths": history_sensitive["witness_reachability_paths"],
         "reachable_history_independent": history_independent["check"],
         "reachable_history_independent_witness_paths": history_independent["witness_reachability_paths"],
         "issued_after_new_epoch_history_sensitive": issued_after_epoch["check"],
+        "issued_after_new_epoch_reachable_states": issued_after_epoch["reachable_states"],
         "issued_after_new_epoch_witness_paths": issued_after_epoch["witness_reachability_paths"],
+        "post_consent_epoch_abstraction": {
+            "approval_epoch": 1,
+            "representatives": {"equal_to_approval": 1, "greater_than_approval": 2},
+            "post_issuance_lock_transition": "1 -> 2; later lock transitions remain 2",
+            "post_issuance_unlock_transition": "hold_epoch unchanged",
+            "scope": "Consent is issued while unlocked; pre-issuance history is represented by approval_epoch and is not traversed in the fixed-consent state space.",
+        },
         "all_omission_witnesses_reachable": all(
             row["all_witness_states_reachable"]
             for row in (history_sensitive, history_independent, issued_after_epoch, *other_amounts)),

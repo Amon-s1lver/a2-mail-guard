@@ -18,5 +18,18 @@
   "output_archive": "evidence/stage3-arseniy",
   "baseline_tests": 41,
   "final_tests": 53,
-  "experiment_episodes": 112
+  "experiment_episodes": 112,
+  "field_analysis": {
+    "command": "python3 -m apiguard.stage3_fields --output evidence/stage3-arseniy/fields.json",
+    "source_sha256": {
+      "apiguard/stage3_fields.py": "ffd173bab098e6941feeaa574a7fecfd54982d655a83ddf953874ad5092808b7",
+      "apiguard/stage3_service.py": "305b969997540540c0aa3e7740b8ecd06c540dc60d9ec0ea4d3e678be94e811c",
+      "tests/test_stage3.py": "30c89ed388d90dbc915f9c2aa8fefdc29652ffa34e20c1c24ca9c93f7cc0b24f",
+      "tests/test_stage3_multi_approval.py": "002566eabccb90e52f2a0ff0bda9ab37e666f9ecde1862012e703765236d8dcd"
+    },
+    "result_sha256": "67641ab0396bc13753e84c80759623f6ee94c038734f791ceaec45cd825d32e5",
+    "test_command": "python3 -m unittest discover -s tests -v",
+    "test_count": 55,
+    "test_result": "passed"
+  }
 }
