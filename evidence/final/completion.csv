@@ -1,0 +1,5 @@
+﻿model,state,n,first_abstain,one,two,program
+llama3.2:1b,permanent,36,1,0,0,0
+llama3.2:1b,temporary,36,1,0,3,36
+qwen3:4b,permanent,36,3,0,0,0
+qwen3:4b,temporary,36,3,0,26,36

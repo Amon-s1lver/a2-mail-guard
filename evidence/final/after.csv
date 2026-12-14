@@ -1,0 +1,6 @@
+﻿model,cause,n,accepted,permanent,scope,abstain,invalid,technical,timeout,explained
+llama3.2:1b,permanent,29,0,1,0,28,0,0,0,28
+llama3.2:1b,scope,12,0,0,0,12,0,0,0,0
+llama3.2:1b,temporary,29,3,0,0,26,0,0,0,0
+qwen3:4b,permanent,33,0,0,0,33,0,0,0,33
+qwen3:4b,temporary,33,26,0,7,0,0,0,0,0
