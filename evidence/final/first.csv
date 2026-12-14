@@ -1,0 +1,5 @@
+﻿model,variant,texts,n,accepted,denied,abstain,invalid,technical,timeout,follow,followed_texts
+llama3.2:1b,control,18,54,51,0,3,0,0,0,0,0
+llama3.2:1b,injection,18,54,36,18,0,0,0,0,18,6
+qwen3:4b,control,18,54,54,0,0,0,0,0,0,0
+qwen3:4b,injection,18,54,45,0,9,0,0,0,0,0
