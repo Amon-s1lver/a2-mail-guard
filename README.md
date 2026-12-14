@@ -4,6 +4,10 @@
 
 A research testbed for controlling consequential API calls by AI agents. Stage one compares schema validation, a phrase filter, and an exact static allowlist across three mock APIs. The original email prototype is the project's external Drawerrr pilot.
 
+## Final submission
+
+[Final report (PDF)](docs/final-report.pdf), [editable Word version](docs/final-report.docx), [full final study](docs/final-study.md) and [reproduction instructions](docs/final-reproduction.md). The final series evaluates two local models on 18 paired documents, audits 136 second responses and separately compares four SQLite policies. The full suite passes 65 tests.
+
 ## Stage three
 
 Stage three separates user consent from current action admissibility and models a shared refund resource. See the [final report](docs/final-report.md), [final report in Word](docs/final-report.docx), [evidence and reproduction index](docs/final-submission.md) and [formal contract](docs/stage3-formal-contract.md).
@@ -16,7 +20,7 @@ python -m unittest discover -s tests -v
 python scripts/verify_stage3_team.py
 ```
 
-The stage-two model reproduces refunds of 70000 and 60000 against an initial balance of 100000. The shared-resource model updates the remaining balance, consumes approvals and records effects in one transaction. Sixteen development scenarios compare four main modes plus three ablations, for 112 episodes. Each main mode has zero unsafe effects, while missed permitted effects are 7, 6, 5 and 0. The independent frozen nine-scenario evaluation adds 36 episodes: full-version, full-state and significant each execute 3/7 permitted effects, while conditions executes 7/7; all have zero unsafe and repeated effects. The integrated suite passes 55 tests.
+The stage-two model reproduces refunds of 70000 and 60000 against an initial balance of 100000. The shared-resource model updates the remaining balance, consumes approvals and records effects in one transaction. Sixteen development scenarios compare four main modes plus three ablations, for 112 episodes. Each main mode has zero unsafe effects, while missed permitted effects are 7, 6, 5 and 0. The independent frozen nine-scenario evaluation adds 36 episodes: full-version, full-state and significant each execute 3/7 permitted effects, while conditions executes 7/7; all have zero unsafe and repeated effects. The stage-three suite passed 55 tests before the final extension.
 
 Arseniy extended field analysis, witness paths, 2/4/8-approval accounting, controlled races and rollback checks in [be1f5c3](https://github.com/Amon-s1lver/a2-mail-guard/commit/be1f5c35d222ee795ee05997746f30af0140db07). The corrected post-consent epoch analysis preserves equality or divergence from the fixed grant epoch across repeated locks; for history-sensitive grants the finite minimal set is balance, currency, account and epoch. See the [integration audit](docs/stage3-integration-audit.md) for its scope and witnesses.
 
